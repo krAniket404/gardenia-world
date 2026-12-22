@@ -12,6 +12,7 @@ import img_7 from "../assets/gallery/7.jpeg";
 import img_8 from "../assets/gallery/8.jpeg";
 import img_9 from "../assets/gallery/9.jpeg";
 import img_10 from "../assets/gallery/10.jpeg";
+import Button from "../components/Button";
 
 const IMAGES = [
   {
@@ -93,6 +94,9 @@ const Gallery = () => {
               />
             </div>
           ))}
+        </div>
+        <div class="w-full flex justify-center">
+          <Button variant="primary" onClick={() => window.open("https://www.google.com/maps/place/Gardenia+World+School/@25.5872392,85.1573166,3a,85.5y,90t/data=!3m8!1e2!3m6!1sCIABIhCsPLIERcnm2H-yj5XnK2SL!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb52APslKbUzxgj8Al4q2mIUUDqCq-WpVfxMio52zYfBbgqjEQiVdMkucSm6ITHnxNQ3EmbA3KtOGygsz6XwCgc2tkip-CEY4VoE5zkXrlanwPBqmaXMaKzF3AncrLJTJ3tLrXVC0L-c14tU%3Dw529-h298-k-no!7i1280!8i720!4m9!3m8!1s0x39ed59c445a630af:0xb950d4b368e2aa4d!8m2!3d25.5872392!4d85.1573166!10e5!14m1!1BCgIgAQ!16s%2Fg%2F11yggr4s1n?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", "_blank")}>View more</Button>
         </div>
       </main>
       <AnimatePresence>

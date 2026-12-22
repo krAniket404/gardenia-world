@@ -84,7 +84,7 @@ function Home() {
             development in a nurturing environment.
           </p>
           <div className="flex gap-4 flex-col sm:flex-row">
-            <Button variant="primary" icon={<UsergroupAddOutlined />}>
+            <Button variant="primary" icon={<UsergroupAddOutlined />} onClick={() => window.open("https://wa.me/+916200814842", "_blank")}>
               Enroll Now
             </Button>
             <Button
