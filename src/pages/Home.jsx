@@ -1,9 +1,13 @@
-import React from "react";
+import React, { useRef } from "react";
 import "../App.css";
 import heroImage from "../assets/hero-img.jpeg";
 import pattern from "../assets/pattern.jpg";
 import Button from "../components/Button";
-import { UsergroupAddOutlined, YoutubeOutlined } from "@ant-design/icons";
+import {
+  PlayCircleFilled,
+  UsergroupAddOutlined,
+  YoutubeOutlined,
+} from "@ant-design/icons";
 import CountBox from "../components/CountBox";
 
 const counts = [
@@ -65,6 +69,30 @@ const specials = [
 ];
 
 function Home() {
+  const playButtonMotionRef = useRef(null);
+  const playButtonRingRef = useRef(null);
+
+  const handlePlayOverlayPointerMove = (event) => {
+    if (event.pointerType === "touch") return;
+
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    const deltaX = event.clientX - (left + width / 2);
+    const deltaY = event.clientY - (top + height / 2);
+    const distance = Math.hypot(deltaX, deltaY);
+    const maximumDistance = Math.hypot(width / 2, height / 2);
+    const movementScale = distance === 0 ? 0 : Math.min(distance / maximumDistance, 1);
+    const movementX = (deltaX / (distance || 1)) * 30 * movementScale;
+    const movementY = (deltaY / (distance || 1)) * 30 * movementScale;
+
+    playButtonMotionRef.current.style.transform = `translate3d(${movementX}px, ${movementY}px, 0)`;
+    playButtonRingRef.current.style.transform = `translate3d(${movementX * 0.6}px, ${movementY * 0.6}px, 0)`;
+  };
+
+  const resetPlayOverlayPointer = () => {
+    playButtonMotionRef.current.style.transform = "translate3d(0, 0, 0)";
+    playButtonRingRef.current.style.transform = "translate3d(0, 0, 0)";
+  };
+
   return (
     <>
       <div className="relative mt-30 lg:mt-0 lg:h-[80vh] xl:h-screen flex flex-col lg:flex-row items-center lg:justify-center container mx-auto gap-8 px-4 lg:px-8">
@@ -127,7 +155,7 @@ function Home() {
         <CountBox count={250} label="Students" bg="bg-green-primary" />
         <CountBox count={10} label="Classes" bg="bg-black" last="true" />
       </div>
-      <div className="mt-20 bg-gray-50 py-16">
+      <div className="mt-20 py-16">
         <h2 className="text-4xl font-bold text-center">
           Why choose Gardenia World School?
         </h2>
@@ -151,6 +179,29 @@ function Home() {
           ))}
         </div>
       </div>
+      <section className="px-4 py-16 lg:px-8">
+        <div className="container relative mx-auto max-w-5xl overflow-hidden rounded-lg">
+          <img
+            src="/home-img.jpeg"
+            alt="Gardenia World School"
+            className="aspect-video w-full object-cover"
+          />
+          <a
+            href="https://www.youtube.com/@Gardenia_World_School/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Play video on YouTube"
+            onPointerMove={handlePlayOverlayPointerMove}
+            onPointerLeave={resetPlayOverlayPointer}
+            className="absolute inset-0 flex items-center justify-center bg-black/20 text-white transition-colors hover:bg-black/35 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-8px] focus-visible:outline-white"
+          >
+            <span ref={playButtonRingRef} className="play-button-ring" />
+            <span ref={playButtonMotionRef} className="play-button-motion">
+              <PlayCircleFilled className="text-6xl drop-shadow-lg transition-transform hover:scale-110" />
+            </span>
+          </a>
+        </div>
+      </section>
     </>
   );
 }

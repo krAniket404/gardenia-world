@@ -12,6 +12,13 @@
 html {
   font-family: var(--font-primary);
   color: var(--color-gray);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 ::selection {
@@ -29,6 +36,24 @@ body {
   flex-direction: column;
   gap: 1rem;
   margin-bottom: 2rem;
+}
+
+.play-button-motion,
+.play-button-ring {
+  position: absolute;
+  width: 6rem;
+  height: 6rem;
+  transition: transform 120ms ease-out;
+}
+
+.play-button-motion {
+  display: grid;
+  place-items: center;
+}
+
+.play-button-ring {
+  border: 2px dotted currentColor;
+  border-radius: 50%;
 }
 
 .input {
