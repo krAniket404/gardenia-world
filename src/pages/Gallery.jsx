@@ -3,10 +3,8 @@ import { AnimatePresence, motion as Motion } from "framer-motion";
 import { CloseOutlined } from "@ant-design/icons";
 import img_1 from "../assets/gallery/1.jpeg";
 import img_2 from "../assets/gallery/2.jpeg";
-import img_3 from "../assets/gallery/3.jpeg";
 import img_4 from "../assets/gallery/4.jpeg";
 import img_5 from "../assets/gallery/5.jpeg";
-import img_6 from "../assets/gallery/6.jpeg";
 import img_7 from "../assets/gallery/7.jpeg";
 import img_8 from "../assets/gallery/8.jpeg";
 import img_9 from "../assets/gallery/9.jpeg";
@@ -25,11 +23,6 @@ const IMAGES = [
     alt: "Image 2",
   },
   {
-    id: 3,
-    src: img_3,
-    alt: "Image 3",
-  },
-  {
     id: 4,
     src: img_4,
     alt: "Image 4",
@@ -38,11 +31,6 @@ const IMAGES = [
     id: 5,
     src: img_5,
     alt: "Image 5",
-  },
-  {
-    id: 6,
-    src: img_6,
-    alt: "Image 6",
   },
   {
     id: 7,
